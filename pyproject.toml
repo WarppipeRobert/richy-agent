@@ -1,0 +1,27 @@
+[project]
+name = "richy-brain"
+version = "0.1.0"
+description = "Local project memory (coding style, architecture, conventions) for Claude Code"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.2,<2",
+    "fastembed>=0.4",
+    "numpy",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+richy-brain-server = "richy_brain.server:main"
+richy-brain-hook = "richy_brain.hook:main"
+richy-brain-prompt-hook = "richy_brain.prompt_hook:main"
+richy-brain-reflect = "richy_brain.reflect:main"
+richy-brain = "richy_brain.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
